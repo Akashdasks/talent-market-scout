@@ -9,10 +9,7 @@ from langgraph.types import Command
 from agent.graph import graph
 from agent.report import generate_market_brief
 
-
-# ==================================================
 # FASTAPI APPLICATION
-# ==================================================
 
 app = FastAPI(
     title="Talent Market Scout API",
@@ -27,10 +24,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-# ==================================================
 # REQUEST MODELS
-# ==================================================
 
 class AnalysisRequest(BaseModel):
     role: str = Field(min_length=2, max_length=150)
@@ -43,10 +37,7 @@ class ResumeRequest(BaseModel):
     thread_id: str = Field(min_length=1)
     answer: str = Field(min_length=1, max_length=500)
 
-
-# ==================================================
 # HOME
-# ==================================================
 
 @app.get("/")
 def home():
@@ -54,10 +45,7 @@ def home():
         "message": "Talent Market Scout API is running"
     }
 
-
-# ==================================================
 # HELPER: GENERATE MARKET BRIEF
-# ==================================================
 
 def create_market_brief(result):
 
@@ -84,10 +72,7 @@ def create_market_brief(result):
 
     return market_brief.model_dump()
 
-
-# ==================================================
 # HELPER: EXECUTE GRAPH SAFELY
-# ==================================================
 
 def run_graph(initial_input, config):
 
@@ -106,10 +91,7 @@ def run_graph(initial_input, config):
             detail="Market analysis failed. Check the API server logs.",
         )
 
-
-# ==================================================
 # START ANALYSIS
-# ==================================================
 
 @app.post("/analyze")
 def analyze(request: AnalysisRequest):
@@ -177,10 +159,7 @@ def analyze(request: AnalysisRequest):
         "market_brief": market_brief,
     }
 
-
-# ==================================================
 # RESUME ANALYSIS AFTER HUMAN INPUT
-# ==================================================
 
 @app.post("/resume")
 def resume_analysis(request: ResumeRequest):

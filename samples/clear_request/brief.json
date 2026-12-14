@@ -1,0 +1,74 @@
+﻿{
+    "summary":  "The hiring market for Senior Data Analysts in Bangalore features 53 total job postings, with top employers including EXL and ThermoFisher Scientific. Salary data reported from 11 postings indicates a median of 1,675,000 INR with a middle 50 percent range between 1,400,000 and 2,750,000 INR, though the exact period is not specified. Key in-demand skills include AI, SQL, Power BI, and Tableau.",
+    "insights":  [
+                     {
+                         "category":  "Employer Demand",
+                         "finding":  "Top employers such as EXL and ThermoFisher Scientific are actively hiring for Senior Data Analyst roles in Bangalore.",
+                         "confidence":  "Low",
+                         "postings_count":  3
+                     },
+                     {
+                         "category":  "Top Skills",
+                         "finding":  "AI and SQL are among the most frequently cited skills in job postings.",
+                         "confidence":  "Low",
+                         "postings_count":  8
+                     }
+                 ],
+    "recommendations":  {
+                            "suggested_title":  "Senior Data Analyst",
+                            "description":  "Role Overview: We are looking for a Senior Data Analyst to join our team in Bangalore. Key Responsibilities: Analyze complex data sets, develop dashboards, and collaborate with cross-functional teams to drive business insights. Required Skills: AI, SQL, Power BI, Tableau.",
+                            "salary_min":  1400000,
+                            "salary_max":  2750000,
+                            "currency":  "INR",
+                            "period":  "INR (pay period not specified)",
+                            "top_skills":  [
+                                               "ai",
+                                               "sql",
+                                               "power bi",
+                                               "tableau",
+                                               "data engineering",
+                                               "data science",
+                                               "data modeling",
+                                               "business intelligence",
+                                               "artificial intelligence",
+                                               "application development",
+                                               "statistics",
+                                               "business analysis",
+                                               "computer science",
+                                               "feature engineering",
+                                               "hadoop",
+                                               "hyperparameter optimization",
+                                               "scala",
+                                               "python",
+                                               "hive",
+                                               "data management"
+                                           ]
+                        },
+    "hiring_outlook":  "Competitive",
+    "outlook_reason":  "The market shows a moderate volume of postings with diverse requirements across multiple employers, indicating a standard competitive hiring landscape.",
+    "skill_coverage":  {
+                           "total_postings":  53,
+                           "analyzed_postings":  53,
+                           "postings_with_skills":  20,
+                           "postings_without_skills":  33,
+                           "unprocessed_postings":  0,
+                           "coverage_percentage":  100.0,
+                           "skill_presence_percentage":  37.7,
+                           "analysis_status":  "complete"
+                       },
+    "run_notes":  {
+                      "questions_asked":  [
+
+                                          ],
+                      "answers_received":  [
+
+                                           ],
+                      "postings_analyzed":  53,
+                      "assumptions":  [
+                                          "Salary figures reflect the reported statistics where period was not explicitly specified by the source.",
+                                          "Skill presence percentage is calculated based on analyzed postings with recognized skills.",
+                                          "Some reported INR salaries had no verified pay period. They are displayed as reported values and are not treated as annual or monthly salaries.",
+                                          "Some analyzed postings contained no identifiable skills."
+                                      ]
+                  }
+}

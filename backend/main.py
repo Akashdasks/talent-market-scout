@@ -6,10 +6,7 @@ from langgraph.types import Command
 from agent.graph import graph
 from agent.report import generate_market_brief
 
-
-# ==================================================
 # GRAPH CONFIGURATION
-# ==================================================
 
 config = {
     "configurable": {
@@ -37,10 +34,7 @@ initial_state = {
     "clarification_index": 0,
 }
 
-
-# ==================================================
 # RUN LANGGRAPH WORKFLOW
-# ==================================================
 
 print("Starting Talent Market Scout...\n")
 
@@ -49,10 +43,7 @@ result = graph.invoke(
     config,
 )
 
-
-# ==================================================
 # HANDLE HUMAN CLARIFICATION
-# ==================================================
 
 while result.get("__interrupt__"):
 
@@ -71,10 +62,7 @@ while result.get("__interrupt__"):
         config,
     )
 
-
-# ==================================================
 # EXTRACT CLARIFICATION HISTORY
-# ==================================================
 
 questions_asked = [
     item["question"]
@@ -88,10 +76,7 @@ answers_received = [
     if isinstance(item, dict) and item.get("answer")
 ]
 
-
-# ==================================================
 # GENERATE STRUCTURED MARKET BRIEF
-# ==================================================
 
 print("\nGenerating final market brief...")
 
@@ -106,10 +91,7 @@ report = generate_market_brief(
     seniority=result.get("seniority", ""),
 )
 
-
-# ==================================================
 # SAVE JSON REPORT
-# ==================================================
 
 report_data = report.model_dump()
 
@@ -126,10 +108,7 @@ with open(
         ensure_ascii=False,
     )
 
-
-# ==================================================
 # SAVE MARKDOWN REPORT
-# ==================================================
 
 with open(
     "market_brief.md",
@@ -139,16 +118,12 @@ with open(
 
     file.write("# Talent Market Brief\n\n")
 
-    # --------------------------------------------------
     # SUMMARY
-    # --------------------------------------------------
 
     file.write("## Summary\n\n")
     file.write(f"{report.summary}\n\n")
 
-    # --------------------------------------------------
     # MARKET INSIGHTS
-    # --------------------------------------------------
 
     file.write("## Market Insights\n\n")
 
@@ -166,9 +141,7 @@ with open(
     else:
         file.write("No supported market insights available.\n")
 
-    # --------------------------------------------------
     # RECOMMENDATIONS
-    # --------------------------------------------------
 
     file.write("\n## Recommendations\n\n")
 
@@ -219,9 +192,7 @@ with open(
         f"{', '.join(report.recommendations.top_skills) or 'Unavailable'}\n"
     )
 
-    # --------------------------------------------------
     # SKILL EXTRACTION COVERAGE
-    # --------------------------------------------------
 
     coverage = report.skill_coverage
 
@@ -265,9 +236,7 @@ with open(
         f"{coverage.skill_presence_percentage}%\n"
     )
 
-    # --------------------------------------------------
     # SENIORITY ANALYSIS
-    # --------------------------------------------------
 
     seniority_data = market_analysis.get(
         "seniority_analysis",
@@ -319,9 +288,7 @@ with open(
 
         file.write("No seniority groups were classified.\n")
 
-    # --------------------------------------------------
     # HIRING OUTLOOK
-    # --------------------------------------------------
 
     file.write("\n## Hiring Outlook\n\n")
 
@@ -330,9 +297,7 @@ with open(
         f"{report.outlook_reason}\n"
     )
 
-    # --------------------------------------------------
     # RUN NOTES
-    # --------------------------------------------------
 
     file.write("\n## Run Notes\n\n")
 
@@ -356,10 +321,7 @@ with open(
     for assumption in report.run_notes.assumptions:
         file.write(f"- {assumption}\n")
 
-
-# ==================================================
 # COMPLETION
-# ==================================================
 
 print("\nReports saved successfully:")
 print("- market_brief.json")

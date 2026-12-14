@@ -1,0 +1,40 @@
+﻿{
+  "summary": "No job postings were retrieved for Senior Software Engineer in Texas. There is insufficient evidence to assess market demand, salaries or skill trends.",
+  "insights": [],
+  "recommendations": {
+    "suggested_title": "Senior Software Engineer",
+    "description": "We are seeking a Senior Software Engineer to join our team in Texas. Role Overview: As a Senior Software Engineer, you will design, develop, and maintain software solutions to support business objectives. Key Responsibilities: Design and implement robust software applications, collaborate with cross-functional teams to define architectural requirements, and ensure high code quality through testing and code reviews. Required Skills: As there are no specific skills provided in the current market evidence, candidates should possess a strong foundational background in software engineering.",
+    "salary_min": null,
+    "salary_max": null,
+    "currency": "INR",
+    "period": "Unavailable",
+    "top_skills": []
+  },
+  "hiring_outlook": "Competitive",
+  "outlook_reason": "Insufficient data to determine market conditions. Zero retrieved postings do not establish a candidate shortage.",
+  "skill_coverage": {
+    "total_postings": 0,
+    "analyzed_postings": 0,
+    "postings_with_skills": 0,
+    "postings_without_skills": 0,
+    "unprocessed_postings": 0,
+    "coverage_percentage": 0.0,
+    "skill_presence_percentage": 0.0,
+    "analysis_status": "not_run"
+  },
+  "run_notes": {
+    "questions_asked": [
+      "What is your desired seniority level, such as Junior, Mid-Level, or Senior?",
+      "What is your specific engineering role or specialization, such as Software Engineer or Civil Engineer?"
+    ],
+    "answers_received": [
+      "Senior",
+      "Software Engineer"
+    ],
+    "postings_analyzed": 0,
+    "assumptions": [
+      "Zero postings indicate insufficient market evidence for detailed salary and skill analysis.",
+      "No usable INR salary information was available."
+    ]
+  }
+}

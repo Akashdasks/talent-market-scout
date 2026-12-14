@@ -6,10 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from agent.skills_analysis import model
 
-
-# ==================================================
 # PYDANTIC REPORT MODELS
-# ==================================================
 
 class MarketInsight(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -245,10 +242,7 @@ def get_salary_information(salary):
 
     return None, None, "Unavailable"
 
-
-# ==================================================
 # REPORT GENERATOR
-# ==================================================
 
 def generate_market_brief(
     market_analysis,
