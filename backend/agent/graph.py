@@ -1,9 +1,12 @@
+
 import re
 from typing import TypedDict, Literal
+
 from pydantic import BaseModel, Field
 from langgraph.types import interrupt
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import StateGraph, START, END
+
 from tools.jobs import search_adzuna_jobs
 from agent.market_analysis import analyze_market
 from agent.skills_analysis import model
@@ -26,10 +29,9 @@ clarification_model = model.with_structured_output(
     ClarificationAssessment
 )
 
+
 # MODEL-BOUND TOOL
 
-# Bind the Adzuna search tool to Gemini.
-# Gemini can now decide when and how to call this tool.
 job_search_model = model.bind_tools([
     search_adzuna_jobs
 ])
@@ -38,10 +40,7 @@ job_search_model = model.bind_tools([
 def call_search_tool_with_model(role: str, location: str):
     """
     Ask Gemini to invoke the Adzuna search tool.
-
-    If Gemini returns a valid tool call, execute it.
-    If the model fails or does not return a tool call,
-    use a deterministic fallback.
+    Use deterministic fallback if Gemini fails.
     """
 
     prompt = f"""
@@ -76,17 +75,13 @@ Instructions:
             if not isinstance(arguments, dict):
                 continue
 
-            # Validate and preserve the intended search parameters.
             tool_role = arguments.get("role")
             tool_location = arguments.get("location")
 
             if not isinstance(tool_role, str) or not tool_role.strip():
                 tool_role = role
 
-            if not isinstance(tool_location, str) or not tool_location.strip():
-                tool_location = location
-
-            # Do not let the model silently change the requested location.
+            # Always preserve the location from the original input.
             tool_location = location
 
             print(
@@ -112,13 +107,13 @@ Instructions:
         print("Model-bound tool call failed:", str(error))
         print("Using direct Adzuna fallback.")
 
-    # Deterministic fallback.
     result = search_adzuna_jobs.invoke({
         "role": role,
         "location": location
     })
 
     return result if isinstance(result, list) else []
+
 
 # GRAPH STATE
 
@@ -140,7 +135,7 @@ class AgentState(TypedDict):
     clarification_answers: list
     clarification_index: int
 
-# SENIORITY NORMALIZATION
+
 
 def normalize_seniority(value: str) -> str:
 
@@ -197,6 +192,7 @@ SENIORITY_TERMS = [
 ]
 
 
+
 def has_seniority_information(role: str, seniority: str) -> bool:
 
     if seniority and seniority.strip():
@@ -204,11 +200,84 @@ def has_seniority_information(role: str, seniority: str) -> bool:
 
     role_lower = (role or "").lower()
 
+    # Normalize separators and repeated whitespace.
+    role_lower = re.sub(r"[-_]+", " ", role_lower)
+    role_lower = re.sub(r"\s+", " ", role_lower).strip()
+
+    seniority_patterns = [
+        r"\bintern(ship)?\b",
+        r"\btrainee\b",
+        r"\bgraduate\b",
+        r"\bentry[\s-]?level\b",
+        r"\bjunior\b",
+        r"\bjr\.?\b",
+        r"\bmid[\s-]?level\b",
+        r"\bintermediate\b",
+        r"\bsenior\b",
+        r"\bsr\.?\b",
+        r"\blead\b",
+        r"\bprincipal\b",
+        r"\bstaff\b",
+        r"\bmanager\b",
+        r"\bdirector\b",
+        r"\bhead of\b",
+    ]
+
     return any(
-        term in role_lower for term in SENIORITY_TERMS
+        re.search(pattern, role_lower)
+        for pattern in seniority_patterns
     )
 
+
 # ROLE SPECIALISATION
+
+GENERIC_ROLE_EXAMPLES = {
+    "engineer": (
+        "Software Engineer, Mechanical Engineer, "
+        "Civil Engineer, or Electrical Engineer"
+    ),
+    "developer": (
+        "Python Developer, Java Developer, "
+        "or Frontend Developer"
+    ),
+    "analyst": (
+        "Data Analyst, Business Analyst, "
+        "or Financial Analyst"
+    ),
+    "consultant": (
+        "Management Consultant, IT Consultant, "
+        "or Strategy Consultant"
+    ),
+    "designer": (
+        "Product Designer, UX Designer, "
+        "or Graphic Designer"
+    ),
+    "manager": (
+        "Project Manager, Product Manager, "
+        "or Operations Manager"
+    ),
+    "architect": (
+        "Software Architect, Cloud Architect, "
+        "or Building Architect"
+    ),
+    "specialist": (
+        "HR Specialist, Marketing Specialist, "
+        "or IT Specialist"
+    ),
+}
+
+
+def get_generic_role(role: str):
+
+    role_lower = (role or "").strip().lower()
+
+    for generic_role in GENERIC_ROLE_EXAMPLES:
+
+        if role_lower == generic_role:
+            return generic_role
+
+    return None
+
 
 def merge_role_specialisation(
     original_role: str,
@@ -227,16 +296,7 @@ def merge_role_specialisation(
     if answer.lower() in original_role.lower():
         return original_role
 
-    generic_titles = [
-        "engineer",
-        "developer",
-        "analyst",
-        "consultant",
-        "designer",
-        "manager",
-        "architect",
-        "specialist",
-    ]
+    generic_titles = list(GENERIC_ROLE_EXAMPLES.keys())
 
     pattern = (
         r"\b("
@@ -270,36 +330,35 @@ def merge_role_specialisation(
         if part
     )
 
+
 # CLARIFICATION
+
 
 def assess_clarification(state: AgentState):
 
     role = (state.get("role") or "").strip()
-    location = (state.get("location") or "").strip()
     seniority = (state.get("seniority") or "").strip()
     domain = (state.get("domain") or "").strip()
+
+    questions = []
 
     prompt = f"""
 You are a hiring market research assistant.
 
 Role: {role}
-Location: {location}
 Seniority: {seniority}
 Domain: {domain}
 
 Rules:
 1. Ask for specialisation if the role is generic.
-2. Specific roles such as Software Engineer, Python Developer,
-   and Data Analyst do not need specialisation clarification.
-3. Seniority is mandatory unless already supplied in the role.
-4. Ask for location if missing.
-5. Domain is optional. Ask only if materially relevant.
-6. Ask only for missing information.
-7. Ask between one and three concise questions.
-
-Return structured output.
+2. Specific roles do not need specialisation clarification.
+3. Ask for seniority only if it is missing.
+4. Location is already provided. Never ask for location.
+5. Domain is optional.
+6. Return concise clarification questions.
 """
 
+    # Get optional clarification suggestions from Gemini.
     try:
         response = clarification_model.invoke(prompt)
 
@@ -312,12 +371,37 @@ Return structured output.
         print("Clarification model failed:", str(error))
         questions = []
 
-    # Ensure mandatory seniority clarification.
+    # Remove questions that are not needed.
+    if has_seniority_information(role, seniority):
+        questions = [
+            q for q in questions
+            if q.get("field") != "seniority"
+        ]
+
+    questions = [
+        q for q in questions
+        if q.get("field") in {"role", "seniority", "domain"}
+    ]
+
+    # Guarantee clarification for generic roles.
+    generic_role = get_generic_role(role)
+
+    if generic_role and not any(
+        q.get("field") == "role" for q in questions
+    ):
+        questions.append({
+            "field": "role",
+            "question": (
+                f"What type of {generic_role} are you looking for? "
+                f"For example: {GENERIC_ROLE_EXAMPLES[generic_role]}."
+            )
+        })
+
+    # Guarantee seniority clarification only when missing.
     if not has_seniority_information(role, seniority):
 
         if not any(
-            question["field"] == "seniority"
-            for question in questions
+            q.get("field") == "seniority" for q in questions
         ):
             questions.append({
                 "field": "seniority",
@@ -327,21 +411,7 @@ Return structured output.
                 )
             })
 
-    # Ensure location clarification.
-    if not location:
-
-        if not any(
-            question["field"] == "location"
-            for question in questions
-        ):
-            questions.append({
-                "field": "location",
-                "question": (
-                    "Which city or location should I search in?"
-                )
-            })
-
-    # Remove duplicate clarification fields.
+    # Remove duplicate questions.
     unique_questions = []
     seen_fields = set()
 
@@ -349,24 +419,29 @@ Return structured output.
 
         field = question.get("field")
 
-        if field in seen_fields:
+        if field not in {"role", "seniority", "domain"}:
             continue
 
-        seen_fields.add(field)
-        unique_questions.append(question)
+        if field not in seen_fields:
+            seen_fields.add(field)
+            unique_questions.append(question)
 
-    # Keep mandatory questions before optional questions.
-    mandatory_order = ["location", "seniority"]
+    question_order = {
+        "role": 0,
+        "seniority": 1,
+        "domain": 2,
+    }
 
     unique_questions.sort(
-        key=lambda item: (
-            mandatory_order.index(item["field"])
-            if item["field"] in mandatory_order
-            else len(mandatory_order)
-        )
+        key=lambda item: question_order[item["field"]]
     )
 
     questions = unique_questions[:3]
+
+    print("\nClarification questions:")
+
+    for question in questions:
+        print(question["field"], ":", question["question"])
 
     return {
         "clarification_questions": questions,
@@ -374,7 +449,6 @@ Return structured output.
             "needs_clarification" if questions else "ready"
         )
     }
-
 
 def decide_next_step(
     state: AgentState
@@ -388,7 +462,6 @@ def decide_next_step(
 # FETCH JOBS
 
 def fetch_jobs(role: str, location: str):
-    """Fetch jobs through the Gemini-bound Adzuna tool."""
 
     return call_search_tool_with_model(
         role=role,
@@ -480,6 +553,7 @@ def get_search_strategies(
             unique.append((query, note))
 
     return unique
+
 
 # SEARCH NODE
 
@@ -575,7 +649,6 @@ def search_jobs(state: AgentState):
 
 def decide_search_quality(state: AgentState):
 
-    # Search node already executes all broadening strategies.
     return "analyze"
 
 # HUMAN-IN-THE-LOOP
@@ -630,13 +703,11 @@ def ask_for_clarification(state: AgentState):
                 answer
             )
 
-        elif field == "location":
-
-            updates["location"] = answer
-
         elif field == "domain":
 
             updates["domain"] = answer
+
+        # No location clarification is supported.
 
     updates["search_status"] = "ready"
 
