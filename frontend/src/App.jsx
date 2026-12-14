@@ -6,7 +6,7 @@ import ClarificationForm from './components/ClarificationForm';
 import ExecutionTimeline from './components/ExecutionTimeline';
 import MarketReport from './components/MarketReport';
 
-const API_URL = 'http://127.0.0.1:8000';
+const API_URL = 'https://talent-market-scout-api-43v9.onrender.com';
 
 function App() {
   const [role, setRole] = useState('');
