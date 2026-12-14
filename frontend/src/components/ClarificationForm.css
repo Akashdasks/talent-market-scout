@@ -1,0 +1,138 @@
+/* =================================
+   CLARIFICATION FORM
+   Navy + Ice Blue Theme
+================================= */
+
+.clarification-card {
+  max-width: 720px;
+  width: 100%;
+  padding: 34px;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(23, 37, 84, 0.06);
+}
+
+/* HEADER */
+
+.clarification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.clarification-card .section-label {
+  display: inline-block;
+  margin: 0;
+  padding: 7px 11px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+/* TITLE */
+
+.clarification-card h3 {
+  margin: 0 0 12px;
+  color: #172554;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+/* QUESTION */
+
+.clarification-card > p {
+  margin: 0 0 25px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* FORM */
+
+.clarification-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* INPUT */
+
+.clarification-card input {
+  width: 100%;
+  padding: 15px 16px;
+  color: #172554;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.clarification-card input::placeholder {
+  color: #94a3b8;
+}
+
+.clarification-card input:hover {
+  border-color: #93c5fd;
+}
+
+.clarification-card input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+/* BUTTON */
+
+.clarification-card .primary-button {
+  width: fit-content;
+  min-width: 145px;
+  margin-top: 5px;
+  padding: 13px 25px;
+  background: #172554;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.clarification-card .primary-button:hover:not(:disabled) {
+  background: #1e3a8a;
+  transform: translateY(-1px);
+}
+
+.clarification-card .primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+  .clarification-card {
+    padding: 24px;
+  }
+
+  .clarification-card h3 {
+    font-size: 20px;
+  }
+
+  .clarification-card .primary-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .clarification-card {
+    padding: 19px;
+  }
+}

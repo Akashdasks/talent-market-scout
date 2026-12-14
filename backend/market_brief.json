@@ -1,0 +1,54 @@
+{
+    "summary": "The market for Data Scientists in Bangalore shows moderate recent activity with a 50% posting rate over the last 30 days. Salary transparency is moderately high at 60%, with a middle 50% salary range spanning from INR 937,500 to INR 2,312,500 annually based on available disclosures.",
+    "insights": [
+        {
+            "category": "Demand and Posting Volume",
+            "finding": "A total of 10 postings were analyzed for Data Scientist in Bangalore, with 5 postings occurring in the last 30 days.",
+            "confidence": "Low",
+            "postings_count": 10
+        },
+        {
+            "category": "Salary and Salary Disclosure",
+            "finding": "Salary information is disclosed in 6 out of 10 postings, with a median salary of INR 1,487,500 and a middle 50% range between INR 937,500 and INR 2,312,500.",
+            "confidence": "Low",
+            "postings_count": 6
+        },
+        {
+            "category": "Most Requested Skills",
+            "finding": "Data science is the most requested skill appearing in 8 postings, followed by machine learning appearing in 3 postings.",
+            "confidence": "Low",
+            "postings_count": 10
+        }
+    ],
+    "recommendations": {
+        "suggested_title": "Data Scientist",
+        "salary_min": 937500,
+        "salary_max": 2312500,
+        "currency": "INR",
+        "period": "annual",
+        "top_skills": [
+            "data science",
+            "machine learning",
+            "python",
+            "sql",
+            "artificial intelligence"
+        ]
+    },
+    "hiring_outlook": "Competitive",
+    "outlook_reason": "The small sample size of 10 postings limits broad market generalizations, but the presence of specialized skill requirements such as credit risk modeling, natural language processing, and machine learning alongside a solid salary disclosure rate indicates a specialized talent pool.",
+    "run_notes": {
+        "questions_asked": [
+            "What job role are you hiring for?",
+            "Which location should I search for?"
+        ],
+        "answers_received": [
+            "data scientist",
+            "bangalore"
+        ],
+        "postings_analyzed": 10,
+        "assumptions": [
+            "Annual salary is assumed based on market standards and should be verified against source postings.",
+            "Small sample size of 10 postings introduces limitations in statistical confidence."
+        ]
+    }
+}

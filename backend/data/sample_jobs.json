@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Data Analyst",
+    "company": "ABC Technologies",
+    "location": "Bangalore",
+    "salary_min": 500000,
+    "salary_max": 800000,
+    "description": "Looking for a Data Analyst with Python, SQL, Excel and Power BI skills.",
+    "url": "https://example.com/job/1",
+    "created": "2026-12-05",
+    "salary_currency": "INR",
+    "salary_period": "annual"
+  },
+  {
+    "title": "Senior Data Analyst",
+    "company": "Tech Solutions",
+    "location": "Bangalore",
+    "salary_min": 800000,
+    "salary_max": 1200000,
+    "description": "Experience in Python, SQL, Tableau and statistics required.",
+    "url": "https://example.com/job/2",
+    "created": "2026-12-08",
+    "salary_currency": "INR",
+    "salary_period": "annual"
+  },
+  {
+    "title": "Business Data Analyst",
+    "company": "Cloud Systems",
+    "location": "Bangalore",
+    "salary_min": 400000,
+    "salary_max": 700000,
+    "description": "Skills required: Excel, SQL, Power BI and communication.",
+    "url": "https://example.com/job/3",
+    "created": "2026-12-01",
+    "salary_currency": "INR",
+    "salary_period": "annual"
+  },
+  {
+    "title": "Python Data Analyst",
+    "company": "Digital Labs",
+    "location": "Bangalore",
+    "salary_min": 600000,
+    "salary_max": 900000,
+    "description": "Python, Pandas, SQL, data visualization and machine learning.",
+    "url": "https://example.com/job/4",
+    "created": "2026-12-10",
+    "salary_currency": "INR",
+    "salary_period": "annual"
+  },
+  {
+    "title": "Junior Data Analyst",
+    "company": "Analytics Hub",
+    "location": "Bangalore",
+    "salary_min": null,
+    "salary_max": null,
+    "description": "Excel, SQL and Power BI knowledge preferred.",
+    "url": "https://example.com/job/5",
+    "created": "2026-11-25",
+    "salary_currency": "INR",
+    "salary_period": "annual"
+  }
+]

@@ -1,0 +1,24 @@
+:root {
+  --color-navy: #172554;
+  --color-navy-light: #1e3a8a;
+
+  --color-ice-blue: #bfdbfe;
+  --color-accent: #2563eb;
+
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+
+  --color-text: #334155;
+  --color-muted: #64748b;
+
+  --color-border: #e2e8f0;
+
+  --color-success: #dcfce7;
+  --color-success-text: #166534;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-card: 0 4px 16px rgba(23, 37, 84, 0.06);
+}

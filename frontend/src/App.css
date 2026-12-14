@@ -1,0 +1,220 @@
+/* =================================
+   TALENT MARKET SCOUT - APP LAYOUT
+   Navy + Ice Blue Theme
+================================= */
+
+.workspace {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  background: var(--color-background, #f8fafc);
+}
+
+/* =================================
+   LEFT SIDEBAR
+================================= */
+
+.left-panel {
+  min-height: 100vh;
+  background: #172554;
+  color: #ffffff;
+  padding: 30px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* BRAND */
+
+.brand {
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(191, 219, 254, 0.2);
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+  color: #ffffff;
+}
+
+.brand span {
+  display: inline-block;
+  margin-top: 9px;
+  color: #bfdbfe;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* =================================
+   RIGHT WORKSPACE
+================================= */
+
+.right-panel {
+  min-width: 0;
+  padding: 38px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* REPORT HEADER */
+
+.report-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.report-top h2 {
+  margin: 0;
+  color: #172554;
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+.report-top p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* REPORT STATUS */
+
+.report-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* =================================
+   SHARED REPORT CARD
+================================= */
+
+.report-card {
+  width: 100%;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(23, 37, 84, 0.04);
+}
+
+.report-card h3 {
+  margin: 0 0 12px;
+  color: #172554;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.report-card p {
+  margin: 0 0 10px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ERROR CARD */
+
+.error-card {
+  border-color: #fecaca;
+  background: #fff7f7;
+}
+
+.error-card h3 {
+  color: #b91c1c;
+}
+
+.error-card p {
+  color: #7f1d1d;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1000px) {
+  .workspace {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .left-panel {
+    padding: 25px 18px;
+  }
+
+  .right-panel {
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .left-panel {
+    min-height: auto;
+    padding: 24px 20px;
+    gap: 24px;
+  }
+
+  .brand {
+    padding-bottom: 18px;
+  }
+
+  .right-panel {
+    padding: 25px 18px 40px;
+    gap: 20px;
+  }
+
+  .report-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .report-top h2 {
+    font-size: 22px;
+  }
+
+  .report-card {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .left-panel {
+    padding: 20px 16px;
+  }
+
+  .right-panel {
+    padding: 20px 14px 32px;
+  }
+
+  .brand h2 {
+    font-size: 20px;
+  }
+
+  .report-top h2 {
+    font-size: 20px;
+  }
+
+  .report-card {
+    padding: 18px;
+  }
+}

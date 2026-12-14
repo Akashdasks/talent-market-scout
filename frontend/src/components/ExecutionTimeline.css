@@ -1,0 +1,139 @@
+/* =================================
+   EXECUTION TIMELINE
+   Navy + Ice Blue Theme
+================================= */
+
+.execution-section {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* TIMELINE CONTAINER */
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 5px;
+}
+
+/* VERTICAL CONNECTOR */
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 14px;
+  bottom: 17px;
+  width: 2px;
+  background: rgba(191, 219, 254, 0.2);
+}
+
+/* TIMELINE ITEM */
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 25px;
+  z-index: 1;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* TIMELINE DOT */
+
+.timeline-dot {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 3px solid #475569;
+  background: #172554;
+  transition: all 0.25s ease;
+}
+
+/* COMPLETED STATE */
+
+.timeline-dot.completed-dot {
+  background: #bfdbfe;
+  border-color: #bfdbfe;
+  box-shadow: 0 0 0 4px rgba(191, 219, 254, 0.12);
+}
+
+/* ACTIVE STATE */
+
+.timeline-dot.active-dot {
+  background: #ffffff;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 5px rgba(96, 165, 250, 0.2);
+  animation: timeline-pulse 1.8s infinite;
+}
+
+/* PENDING STATE */
+
+.timeline-dot.pending-dot {
+  background: #172554;
+  border-color: #64748b;
+}
+
+/* STEP TEXT */
+
+.timeline-item strong {
+  display: block;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.timeline-item p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* STATUS TEXT */
+
+.timeline-item:has(.completed-dot) p {
+  color: #bfdbfe;
+}
+
+.timeline-item:has(.active-dot) strong {
+  color: #ffffff;
+}
+
+.timeline-item:has(.active-dot) p {
+  color: #93c5fd;
+  font-weight: 650;
+}
+
+/* ACTIVE ANIMATION */
+
+@keyframes timeline-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.3);
+  }
+
+  70% {
+    box-shadow: 0 0 0 7px rgba(96, 165, 250, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0);
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-dot.active-dot {
+    animation: none;
+  }
+}
